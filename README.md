@@ -9,7 +9,8 @@
 <p align="center">
   <a href="https://github.com/HUB37T/MLOps-Rain-Prediction">MLOps Rain Prediction</a> ·
   <a href="https://github.com/waste-not-app/waste-not-ai">WasteNot AI</a> ·
-  <a href="https://github.com/HUB37T/Vehicle-Tracking">TRAQ</a>
+  <a href="https://github.com/HUB37T/Vehicle-Tracking">TRAQ</a><br>
+  <a href="https://hub37t.github.io/HUB37T/"><b>Open the interactive version →</b></a>
 </p>
 
 I'm a Computer Science undergraduate interested in how networks and AI work together. I have hands-on experience with network deployment, system configuration, 5G infrastructure, and Edge AI through AI-RAN. My projects include an MLOps pipeline for rain prediction in Malang and computer vision applications for waste detection and vehicle tracking. I'm especially curious about what it takes to run AI reliably at the network edge.
