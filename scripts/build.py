@@ -202,14 +202,18 @@ def bottom():
                  + f'<path d="M{lx0} {y + 50}H{lx1}" stroke="{EDGE}" stroke-width="1"/>')
     for j, line in enumerate(["What does it take to", "run AI reliably at", "the network edge?"]):
         body += t(rx0, 100 + j * 36, line, 29, INK, SERIF)
-    threads = ["Network deployment, system config", "5G infrastructure", "Edge AI through AI-RAN"]
-    ty = 236
+    # (label, optional second line); the KV-cache thread comes from the owner's own description
+    threads = [("Network deployment, system config", ""), ("5G infrastructure", ""),
+               ("KV cache transfer between gNBs", "in 5G infrastructure"), ("Edge AI through AI-RAN", "")]
+    ty, step = 226, 46
     body += (t(rx0, ty - 14, "THREADS I'M PULLING ON", 14, COBALT, MONO, "700", ls=1)
-             + f'<path d="M{rx0 + 9} {ty + 14}V{ty + 14 + 44 * 2}" stroke="{COBALT}" stroke-width="3"/>')
-    for k, label in enumerate(threads):
-        y = ty + 14 + k * 44
+             + f'<path d="M{rx0 + 9} {ty + 14}V{ty + 14 + step * (len(threads) - 1)}" stroke="{COBALT}" stroke-width="3"/>')
+    for k, (label, sub) in enumerate(threads):
+        y = ty + 14 + k * step
         body += node(rx0 + 9, y, COBALT if k == len(threads) - 1 else PAPER) + t(rx0 + 32, y + 5, label, 16, INK, SANS, "600")
-    return 384, body
+        if sub:
+            body += t(rx0 + 32, y + 23, sub, 14, MUTED)
+    return 422, body
 
 
 # ---------- assemble ----------
