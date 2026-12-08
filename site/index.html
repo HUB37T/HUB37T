@@ -4,14 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}}catch(e){}</script>
 <title>Hubert Cendana (HUB37T)</title>
 <meta name="description" content="Hubert Cendana: AI/ML, Computer Vision, Network Infrastructure, 5G, AI-RAN. Interactive pipelines for three projects.">
 <style>
 :root{--paper:#F5F0E6;--ink:#171A20;--cobalt:#2549C4;--muted:#4A4F5A;--edge:#CFC7B3;--grid:#ECE6D6;--track:#E3DCC9;--pulse:#9FB3F0;
 --l1:#C3CFF0;--l2:#8FA5E3;--l3:#5272D3;--l4:#2549C4;
 --serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-@media (prefers-color-scheme:dark){:root{--paper:#0E1424;--ink:#E9E5DA;--cobalt:#7C9BFF;--muted:#A3ACBF;--edge:#2B3654;--grid:#141C32;--track:#1E2844;--pulse:#E3EAFF;
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--paper:#0E1424;--ink:#E9E5DA;--cobalt:#7C9BFF;--muted:#A3ACBF;--edge:#2B3654;--grid:#141C32;--track:#1E2844;--pulse:#E3EAFF;
 --l1:#27407F;--l2:#3558BF;--l3:#5577EE;--l4:#8FA9FF}}
+:root[data-theme=dark]{--paper:#0E1424;--ink:#E9E5DA;--cobalt:#7C9BFF;--muted:#A3ACBF;--edge:#2B3654;--grid:#141C32;--track:#1E2844;--pulse:#E3EAFF;
+--l1:#27407F;--l2:#3558BF;--l3:#5577EE;--l4:#8FA9FF}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);
 background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
@@ -20,7 +23,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cobalt);outline-off
 .sheet{max-width:960px;margin:24px auto;border:2px solid var(--edge);border-radius:8px;background:var(--paper);
 background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
 section,header{padding:28px 40px;border-top:1.5px solid var(--edge)}
-header{border-top:0;padding-top:48px;padding-bottom:40px}
+header{border-top:0;padding-top:48px;padding-bottom:40px;position:relative}
+.themebtn{position:absolute;top:18px;right:20px;background:none;border:1.5px solid var(--edge);color:var(--ink);font:600 13px var(--mono);padding:6px 14px;border-radius:999px;cursor:pointer}
+.themebtn:hover{border-color:var(--cobalt);color:var(--cobalt)}
 .tag{font:700 15px var(--sans);letter-spacing:.4em;color:var(--cobalt);margin:0}
 h1{font:400 clamp(44px,9vw,76px)/1.05 var(--serif);margin:10px 0 14px}
 .sub{font-size:clamp(15px,2.4vw,19px);color:var(--muted);margin:0 0 28px}
@@ -108,6 +113,7 @@ background:var(--cobalt)}
 <body>
 <main class="sheet">
 <header>
+  <button class="themebtn" id="themeBtn" type="button"></button>
   <p class="tag">HUB37T</p>
   <h1>Hubert Cendana</h1>
   <p class="sub">AI/ML, Computer Vision, Network Infrastructure, 5G, AI-RAN</p>
@@ -199,6 +205,19 @@ const FOCUS = [
   { n: "5G", s: "infrastructure", shown: false, d: "Hands-on experience with 5G infrastructure. One thread I'm pulling on: KV cache transfer between gNBs in 5G infrastructure." },
   { n: "AI-RAN", s: "Edge AI", shown: false, d: "Hands-on experience with Edge AI through AI-RAN, and the source of my open question: what does it take to run AI reliably at the network edge?" },
 ];
+
+// Theme toggle: follows the system until the visitor picks one; the choice is remembered.
+const root = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)"), themeBtn = document.getElementById("themeBtn");
+const current = () => root.dataset.theme || (mq.matches ? "dark" : "light");
+function paintBtn() { const next = current() === "dark" ? "light" : "dark"; themeBtn.textContent = next === "dark" ? "Dark" : "Light"; themeBtn.setAttribute("aria-label", `Switch to ${next} theme`); }
+themeBtn.addEventListener("click", () => {
+  const next = current() === "dark" ? "light" : "dark";
+  root.dataset.theme = next; root.style.colorScheme = next;
+  try { localStorage.setItem("theme", next); } catch (e) { /* storage blocked: the choice just lasts for this visit */ }
+  paintBtn();
+});
+mq.addEventListener("change", paintBtn);
+paintBtn();
 
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 

@@ -1,6 +1,9 @@
 name: Update profile graphics
 
 on:
+  push:
+    branches: [main]
+    paths: ["site/**", "scripts/**"]
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
