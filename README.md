@@ -1,4 +1,10 @@
-<img src="assets/profile.svg" alt="Profile sheet for Hubert Cendana (HUB37T): AI/ML, Computer Vision, Network Infrastructure, 5G, AI-RAN. It shows the pipelines of three projects (MLOps Rain Prediction, WasteNot AI, TRAQ), five areas of focus, GitHub activity for the last 12 months, a toolbox, and an open question about running AI reliably at the network edge." width="100%">
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" alt="Hubert Cendana (HUB37T). AI/ML, Computer Vision, Network Infrastructure, 5G, AI-RAN. A cobalt line turns like a trace on a technical diagram." width="100%" align="top"></picture>
+<a href="https://github.com/HUB37T/MLOps-Rain-Prediction"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rain-dark.svg"><img src="assets/rain-light.svg" alt="MLOps Rain Prediction pipeline: Open-Meteo, ingestion, validation, training with MLflow and DVC, FastAPI, React dashboard. A GitHub Actions workflow reruns training and registers candidate models as Staging. Links to the repository." width="100%" align="top"></picture></a>
+<a href="https://github.com/waste-not-app/waste-not-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/waste-dark.svg"><img src="assets/waste-light.svg" alt="WasteNot AI pipeline: photo, YOLO11 detection, user confirmation, guides and Gemini, one handling method. Links to the repository." width="100%" align="top"></picture></a>
+<a href="https://github.com/HUB37T/Vehicle-Tracking"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/traq-dark.svg"><img src="assets/traq-light.svg" alt="TRAQ pipeline: fixed-camera video, YOLO detection, ByteTrack tracking, two-way counting line, congestion indicator, Streamlit interface. Links to the repository." width="100%" align="top"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/lower-dark.svg"><img src="assets/lower-light.svg" alt="Areas of focus (AI/ML, Computer Vision, Network Infrastructure, 5G, AI-RAN), GitHub activity for the last 12 months, a toolbox, and an open question about running AI reliably at the network edge." width="100%" align="top"></picture>
+</p>
 
 <p align="center">
   <a href="https://github.com/HUB37T/MLOps-Rain-Prediction">MLOps Rain Prediction</a> ·
