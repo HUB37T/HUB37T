@@ -4,7 +4,7 @@
 Stdlib only; runs the same locally and in GitHub Actions. Slices butt against each other so they
 read as one sheet, and each project slice can be wrapped in a link in the README. Live data
 (activity) comes from the GitHub API; the rest is static. Animations are CSS inside the SVG and
-switch off under prefers-reduced-motion. Also writes site/data.json for the Pages site.
+switch off under prefers-reduced-motion.
 """
 import datetime as dt
 import functools
@@ -61,7 +61,7 @@ def api(path, query=None):
         return json.load(r)
 
 
-@functools.cache  # both themes and the site share one API call
+@functools.cache  # both themes share one API call
 def calendar():
     q = ('{user(login:"%s"){contributionsCollection{contributionCalendar{totalContributions '
          'weeks{contributionDays{date contributionCount}}}}}}' % USER)
@@ -320,18 +320,8 @@ def build_theme(theme):
         yoff += h
 
 
-def write_site_data():
-    c = calendar()
-    data = dict(total=c["total"], current_streak=c["cur"], longest_streak=c["best"], active_days=c["active"],
-                weeks=[[[d.isoformat(), n] for d, n in w] for w in c["weeks"]], cuts=c["cuts"])
-    site = ROOT / "site"
-    if site.is_dir():
-        (site / "data.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
-
-
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for theme in THEMES:
         build_theme(theme)
-    write_site_data()
     print("ok:", ", ".join(sorted(p.name for p in OUT.glob("*.svg"))))
